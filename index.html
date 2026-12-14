@@ -21,7 +21,23 @@
   .bigBtn{min-height:48px;border:2px solid #ffc94d;border-radius:10px;background:linear-gradient(180deg,#d61c5c,#8f0f3d);color:#fff;font-size:clamp(16px,2.6vw,22px);font-weight:800;letter-spacing:.12em;box-shadow:0 4px 0 #4d0822,0 0 18px rgba(255,46,136,.45)}
   .bigBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #4d0822}
   .subBtn{min-height:42px;border:2px solid rgba(155,231,255,.65);border-radius:10px;background:rgba(10,16,44,.85);color:#cfefff;font-size:clamp(14px,2.2vw,18px);font-weight:700;letter-spacing:.1em}
-  .autoRow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;font-size:clamp(13px,2vw,17px);font-weight:700;color:#ffe9a8}
+  .autoRow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;font-size:clamp(13px,2vw,17px);font-weight:700;color:#ffe9a8}
+  .overlay{overflow-y:auto}
+  #menuOverlay .menuBtns,#pauseOverlay .menuBtns{flex-direction:row;width:min(540px,92%);margin-top:3%}
+  #menuOverlay .bigBtn,#pauseOverlay .bigBtn{flex:1.35}
+  #menuOverlay .subBtn,#pauseOverlay .subBtn{flex:1}
+  .settingsPanel{margin-top:10px;width:min(540px,94%);background:rgba(6,10,30,.82);border:1px solid rgba(46,230,168,.5);border-radius:12px;padding:9px 16px;display:flex;flex-direction:column;gap:7px}
+  .settingsPanel .panelHead{font-size:clamp(12px,1.8vw,15px);font-weight:900;letter-spacing:.14em;color:#2ee6a8;text-align:left}
+  .setRow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(13px,2vw,16px);font-weight:700;color:#e8ecff;text-align:left}
+  .setRow .setLabel small{display:block;font-size:.78em;font-weight:600;color:#9fb4d8}
+  .setCtl{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .settingsPanel .switch{width:54px;height:30px;border-color:#2ee6a8}
+  .settingsPanel .switch .knob{width:21px;height:21px;top:2.5px;left:3px}
+  .settingsPanel .switch[aria-checked="true"] .knob{left:26px}
+  .seg{display:flex;gap:4px}
+  .seg button{min-height:34px;min-width:46px;padding:3px 10px;border-radius:8px;border:1.5px solid rgba(155,231,255,.55);background:rgba(10,16,44,.85);color:#cfefff;font-size:clamp(13px,1.9vw,15px);font-weight:800}
+  .seg button[aria-pressed="true"]{background:#0c5c40;border-color:#2ee6a8;color:#ffffff;box-shadow:0 0 10px rgba(46,230,168,.45)}
+  .comfortHint{margin:9px 0 0;max-width:560px;font-size:clamp(11px,1.7vw,13.5px);line-height:1.55;color:#b9c8e8}
   .switch{position:relative;width:64px;height:36px;flex:0 0 auto;border-radius:999px;border:2px solid #2ee6a8;background:#0a3d2c;padding:0}
   .switch .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#8a93a6;transition:left .15s,background .15s}
   .switch[aria-checked="true"]{background:#0c5c40}
@@ -61,7 +77,41 @@
     .menuBtns{margin-top:8px;gap:7px;width:min(260px,76%)}
     .bigBtn{min-height:40px;font-size:17px}
     .subBtn{min-height:36px;font-size:14px}
-    .autoRow{margin-top:8px;font-size:13px;gap:8px}
+    .autoRow{margin-top:6px;font-size:13px;gap:8px}
+    .overlay{justify-content:flex-start;padding-top:8px}
+    #menuOverlay .menuBtns,#pauseOverlay .menuBtns{margin-top:6px;gap:6px;width:min(420px,96%)}
+    .settingsPanel{margin-top:7px;padding:7px 10px;gap:5px;width:96%}
+    .settingsPanel .panelHead{font-size:11.5px}
+    .setRow{font-size:12.5px;gap:8px}
+    .setRow .setLabel small{display:none}
+    .seg button{min-height:28px;min-width:38px;padding:2px 7px;font-size:12.5px}
+    .settingsPanel .switch{width:48px;height:27px}
+    .settingsPanel .switch .knob{width:18px;height:18px}
+    .settingsPanel .switch[aria-checked="true"] .knob{left:24px}
+    .comfortHint{margin-top:6px;font-size:11px}
+    .miniBtn{min-height:30px;min-width:0;padding:3px 6px;font-size:11.5px}
+    /* portrait phones: the 16:9 stage is short, so the whole menu
+       (incl. comfort settings + hint) must fit inside it */
+    .overlay{padding:5px 3%}
+    h1.title{font-size:19px;line-height:1.1}
+    #menuOverlay .subtitle{display:none}
+    h2.panelTitle{font-size:20px;margin:0}
+    #menuOverlay .menuBtns,#pauseOverlay .menuBtns{margin-top:4px}
+    .bigBtn{min-height:33px;font-size:15px}
+    .subBtn{min-height:33px;font-size:13px}
+    .autoRow{margin-top:4px;font-size:12.5px}
+    .autoRow .switch{width:48px;height:27px}
+    .autoRow .switch .knob{width:18px;height:18px;top:2.5px}
+    .autoRow .switch[aria-checked="true"] .knob{left:24px}
+    .settingsPanel{margin-top:5px;padding:6px 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:4px}
+    .settingsPanel .panelHead{display:none}
+    .settingsPanel .setRow:nth-child(2){grid-column:1/-1}
+    .settingsPanel .setRow:nth-child(3),.settingsPanel .setRow:nth-child(4){
+      flex-direction:column;align-items:flex-start;gap:2px}
+    .setRow{font-size:12px}
+    .seg button{min-height:25px;min-width:33px;padding:1px 6px;font-size:12px}
+    .comfortHint{margin-top:4px;font-size:10.5px;line-height:1.4;max-width:96%}
+    #pauseOverlay .comfortHint{display:none}
     .switch{width:54px;height:32px}.switch .knob{width:22px;height:22px}
     .switch[aria-checked="true"] .knob{left:26px}
     #helpPanel{position:absolute;left:4%;right:4%;top:6%;max-height:88%;overflow:auto;z-index:30;font-size:12.5px}
@@ -84,6 +134,7 @@
 
   <div id="topBtns" class="hidden">
     <button class="miniBtn" id="autoBtn" type="button">Auto 開</button>
+    <button class="miniBtn" id="comfortBtn" type="button">舒適 開</button>
     <button class="miniBtn" id="musicBtn" type="button">音樂 開</button>
     <button class="miniBtn" id="pauseBtn" type="button">暫停</button>
   </div>
@@ -107,12 +158,40 @@
       <button class="switch" id="menuAuto" type="button" role="switch" aria-checked="true" aria-label="武器 Auto 自動射擊"><span class="knob"></span></button>
       <span id="menuAutoText">開</span>
     </div>
+    <div class="settingsPanel" aria-label="防暈舒適設定">
+      <div class="panelHead">防暈舒適設定</div>
+      <div class="setRow">
+        <span class="setLabel">舒適模式<small>窄視野、慢轉向、減少晃動與震屏</small></span>
+        <span class="setCtl">
+          <button class="switch" id="menuComfort" type="button" role="switch" aria-checked="true" aria-label="舒適模式"><span class="knob"></span></button>
+          <span id="menuComfortText">開</span>
+        </span>
+      </div>
+      <div class="setRow">
+        <span class="setLabel">視野 FOV</span>
+        <span class="seg" role="group" aria-label="視野 FOV">
+          <button type="button" data-fov="narrow" aria-pressed="false">窄</button>
+          <button type="button" data-fov="medium" aria-pressed="true">中</button>
+          <button type="button" data-fov="wide" aria-pressed="false">寬</button>
+        </span>
+      </div>
+      <div class="setRow">
+        <span class="setLabel">轉向靈敏度</span>
+        <span class="seg" role="group" aria-label="轉向靈敏度">
+          <button type="button" data-sens="slow" aria-pressed="false">慢</button>
+          <button type="button" data-sens="medium" aria-pressed="true">中</button>
+          <button type="button" data-sens="fast" aria-pressed="false">快</button>
+        </span>
+      </div>
+    </div>
+    <p class="comfortHint">容易 3D 暈的玩家：建議開啟舒適模式、坐遠一點、畫面不要開太大或全螢幕，玩一陣子就休息一下。</p>
     <div id="helpPanel" class="hidden">
       <b>移動</b> WASD 前後左右平移　<b>轉向</b> 滑鼠（點畫面鎖定）或 ← →<br>
       <b>射擊</b> Auto 開啟時敵人進準心自動開火；手動模式按滑鼠左鍵或 F<br>
       <b>換武器</b> 數字鍵 1 / 2 / 3 或 Q　<b>暫停</b> 空白鍵或 Esc<br>
       <b>手機</b> 左邊搖桿移動、滑動畫面轉向、按射擊鈕開火<br>
-      清完一區敵人，BOSS 就會出現；喝珍珠奶茶、冬瓜茶補血。
+      清完一區敵人，BOSS 就會出現；喝珍珠奶茶、冬瓜茶補血。<br>
+      <b>防 3D 暈</b> 主選單與暫停都有「舒適模式」（預設開啟），可調視野 FOV 與轉向靈敏度；暈的時候先暫停休息。
     </div>
   </div>
 
@@ -128,6 +207,33 @@
       <button class="switch" id="pauseAuto" type="button" role="switch" aria-checked="true" aria-label="武器 Auto 自動射擊"><span class="knob"></span></button>
       <span id="pauseAutoText">開</span>
     </div>
+    <div class="settingsPanel" aria-label="防暈舒適設定">
+      <div class="panelHead">防暈舒適設定</div>
+      <div class="setRow">
+        <span class="setLabel">舒適模式<small>窄視野、慢轉向、減少晃動與震屏</small></span>
+        <span class="setCtl">
+          <button class="switch" id="pauseComfort" type="button" role="switch" aria-checked="true" aria-label="舒適模式"><span class="knob"></span></button>
+          <span id="pauseComfortText">開</span>
+        </span>
+      </div>
+      <div class="setRow">
+        <span class="setLabel">視野 FOV</span>
+        <span class="seg" role="group" aria-label="視野 FOV">
+          <button type="button" data-fov="narrow" aria-pressed="false">窄</button>
+          <button type="button" data-fov="medium" aria-pressed="true">中</button>
+          <button type="button" data-fov="wide" aria-pressed="false">寬</button>
+        </span>
+      </div>
+      <div class="setRow">
+        <span class="setLabel">轉向靈敏度</span>
+        <span class="seg" role="group" aria-label="轉向靈敏度">
+          <button type="button" data-sens="slow" aria-pressed="false">慢</button>
+          <button type="button" data-sens="medium" aria-pressed="true">中</button>
+          <button type="button" data-sens="fast" aria-pressed="false">快</button>
+        </span>
+      </div>
+    </div>
+    <p class="comfortHint">覺得暈就先停下來休息；舒適模式開著會比較不暈。</p>
   </div>
 
   <div class="overlay hidden" id="overOverlay">
@@ -497,16 +603,30 @@ var WEAPONS=[
 
 /* ---------- game state ---------- */
 var G=null;
-var settings={auto:true,music:true};
+var settings={auto:true,music:true,comfort:true,fov:"medium",sensitivity:"medium"};
+/* anti-motion-sickness (舒適模式): narrower FOV, slower smoothed turning,
+   slower movement, no head-bob / much weaker shake, static vignette frame.
+   Settings live outside G, so they survive level changes and restarts. */
+var FOV_PLANES={narrow:.62,medium:.70,wide:.88};
+var FOV_PLANES_COMFORT={narrow:.55,medium:.60,wide:.68};
+var SENS_FACTORS={slow:.55,medium:.85,fast:1.25};
+function effectivePlane(){
+  return (settings.comfort?FOV_PLANES_COMFORT:FOV_PLANES)[settings.fov]||.60;
+}
+function effectiveFovDeg(){return Math.round(2*Math.atan(effectivePlane())*180/Math.PI);}
+function sensFactor(){
+  return (SENS_FACTORS[settings.sensitivity]||.85)*(settings.comfort?.75:1);
+}
+function shakeScale(){return reducedMotion?0:(settings.comfort?.12:1);}
 var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function newGame(){
   return {
     mode:"menu",level:0,grid:[],enemies:[],projectiles:[],pickups:[],particles:[],floaters:[],
-    player:{x:12,y:16,angle:-Math.PI/2,hp:100,maxHp:100,radius:.26},
+    player:{x:12,y:16,angle:-Math.PI/2,targetAngle:-Math.PI/2,vx:0,vy:0,hp:100,maxHp:100,radius:.26},
     weapons:[{owned:true,ammo:80},{owned:true,ammo:26},{owned:false,ammo:0}],
     weapon:0,fireCd:0,recoil:0,bobT:0,switchT:0,hitmark:0,hurtT:0,healT:0,shake:0,
     score:0,snacks:0,kills:0,time:0,boss:null,bossSpawned:false,bannerT:0,clearT:0,
-    autoTarget:null,menuAngle:-Math.PI/2,muzzle:0,msg:"",msgT:0
+    autoTarget:null,menuAngle:-Math.PI/2,muzzle:0,msg:"",msgT:0,moveAmt:0
   };
 }
 G=newGame();
@@ -583,7 +703,7 @@ function loadLevel(lv,keepPlayer){
   G.enemies=[];G.projectiles=[];G.particles=[];G.floaters=[];G.pickups=[];
   G.boss=null;G.bossSpawned=false;G.clearT=0;G.autoTarget=null;
   var p=G.player;
-  p.x=12;p.y=16.2;p.angle=-Math.PI/2;
+  p.x=12;p.y=16.2;p.angle=-Math.PI/2;p.targetAngle=-Math.PI/2;p.vx=0;p.vy=0;G.moveAmt=0;
   if(!keepPlayer){p.hp=p.maxHp;}
   LEVELS[lv].enemies.forEach(function(s){spawnEnemy(s[0],s[1]+.5,s[2]+.5,false);});
   LEVELS[lv].pickups.forEach(function(s){
@@ -1072,9 +1192,10 @@ function renderSprites(px,py,dirX,dirY,planeX,planeY){
 /* ---------- view weapon ---------- */
 function drawWeapon(){
   if(G.mode==="menu")return;
-  var bobX=reducedMotion?0:Math.sin(G.bobT)*7;
-  var bobY=reducedMotion?0:Math.abs(Math.cos(G.bobT))*6;
-  var recoil=G.recoil*currentWeapon().kick;
+  var bobScale=(reducedMotion||settings.comfort)?0:1;
+  var bobX=Math.sin(G.bobT)*7*bobScale;
+  var bobY=Math.abs(Math.cos(G.bobT))*6*bobScale;
+  var recoil=G.recoil*currentWeapon().kick*(settings.comfort?.25:1);
   var lower=G.switchT>0?Math.sin((.28-G.switchT)/.28*Math.PI)*70:0;
   var cx=W/2+bobX,baseY=H+26+bobY+recoil+lower;
   ctx.save();
@@ -1130,6 +1251,21 @@ function drawWeapon(){
   ctx.restore();
 }
 
+/* static reference frame for comfort mode: darkened edges + fixed border
+   give the eyes something still to anchor on; deepens slightly while moving */
+function drawComfortFrame(){
+  if(!settings.comfort||G.mode==="menu")return;
+  var a=.40+G.moveAmt*.20;
+  var vg=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,H*.82);
+  vg.addColorStop(0,"rgba(2,4,16,0)");
+  vg.addColorStop(.72,"rgba(2,4,16,"+(a*.55)+")");
+  vg.addColorStop(1,"rgba(2,4,16,"+a+")");
+  ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(0,0,0,.45)";ctx.lineWidth=22;ctx.strokeRect(0,0,W,H);
+  ctx.strokeStyle="rgba(255,233,168,.20)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(13,13,W-26,H-26,14);ctx.stroke();
+}
+
 /* ---------- HUD ---------- */
 function heart(g,x,y,s,col){
   g.fillStyle=col;g.beginPath();
@@ -1180,7 +1316,7 @@ function drawHUD(){
   ctx.fillStyle="#ffe9a8";ctx.font="900 18px 'PingFang TC',sans-serif";ctx.textAlign="right";
   ctx.fillText(currentWeapon().name+"  ×"+G.weapons[G.weapon].ammo,W-24,H-46);
   ctx.fillStyle=settings.auto?"#2ee6a8":"#ffb84d";ctx.font="800 14px 'PingFang TC',sans-serif";
-  ctx.fillText(settings.auto?"● Auto 自動射擊":"● 手動射擊",W-24,H-24);
+  ctx.fillText((settings.auto?"● Auto 自動射擊":"● 手動射擊")+"・舒適"+(settings.comfort?"開":"關"),W-24,H-24);
   ctx.textAlign="left";
   /* weapon slots */
   for(var s=0;s<3;s++){
@@ -1200,6 +1336,12 @@ function drawHUD(){
     ctx.beginPath();ctx.moveTo(cx+d[0]*gap,cy+d[1]*gap);ctx.lineTo(cx+d[0]*(gap+len),cy+d[1]*(gap+len));ctx.stroke();
   });
   if(locked){ctx.beginPath();ctx.arc(cx,cy,17,0,7);ctx.stroke();}
+  if(settings.comfort){ /* fixed centre reference point */
+    ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.arc(cx,cy,24,0,7);ctx.stroke();
+    ctx.fillStyle=locked?"#2ee6a8":"#ffffff";
+    ctx.beginPath();ctx.arc(cx,cy,2.6,0,7);ctx.fill();
+  }
   if(G.hitmark>0){
     ctx.strokeStyle="#ffcf3c";ctx.lineWidth=3;
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(d){
@@ -1216,7 +1358,7 @@ function drawHUD(){
   /* vignettes */
   if(G.hurtT>0){
     var hg=ctx.createRadialGradient(cx,cy,H*.28,cx,cy,H*.75);
-    hg.addColorStop(0,"rgba(255,0,40,0)");hg.addColorStop(1,"rgba(255,0,40,"+(G.hurtT*.85)+")");
+    hg.addColorStop(0,"rgba(255,0,40,0)");hg.addColorStop(1,"rgba(255,0,40,"+(G.hurtT*.85*(settings.comfort?.55:1))+")");
     ctx.fillStyle=hg;ctx.fillRect(0,0,W,H);
   }
   if(G.healT>0){
@@ -1225,7 +1367,7 @@ function drawHUD(){
     ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
   }
   if(p.hp<=30&&G.mode==="playing"){
-    var pulse=.16+.12*Math.sin(G.time*6);
+    var pulse=settings.comfort?.14:(.16+.12*Math.sin(G.time*6));
     var lg=ctx.createRadialGradient(cx,cy,H*.32,cx,cy,H*.78);
     lg.addColorStop(0,"rgba(255,0,40,0)");lg.addColorStop(1,"rgba(255,0,40,"+pulse+")");
     ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);
@@ -1236,15 +1378,17 @@ function render(){
   var angle=G.mode==="menu"?G.menuAngle:p.angle;
   var px=G.mode==="menu"?12:p.x,py=G.mode==="menu"?14.5:p.y;
   var dirX=Math.cos(angle),dirY=Math.sin(angle);
-  var planeX=-dirY*.66,planeY=dirX*.66;
+  var planeLen=effectivePlane();
+  var planeX=-dirY*planeLen,planeY=dirX*planeLen;
   ctx.save();
-  if(G.shake>0&&!reducedMotion){
-    ctx.translate(rand(-1,1)*G.shake*14,rand(-1,1)*G.shake*10);
+  if(G.shake>0&&shakeScale()>0){
+    ctx.translate(rand(-1,1)*G.shake*14*shakeScale(),rand(-1,1)*G.shake*10*shakeScale());
   }
   renderFloorCeil(px,py,dirX,dirY,planeX,planeY);
   renderWalls(px,py,dirX,dirY,planeX,planeY);
   renderSprites(px,py,dirX,dirY,planeX,planeY);
   ctx.restore();
+  drawComfortFrame();
   drawWeapon();
   drawHUD();
 }
@@ -1258,6 +1402,31 @@ function syncAutoUI(){
   el("autoBtn").textContent=settings.auto?"Auto 開":"Auto 關";
 }
 function setAuto(v){settings.auto=v;syncAutoUI();showMsg(v?"Auto 自動射擊：開":"手動射擊（滑鼠或 F）");}
+function syncSettingsUI(){
+  ["menuComfort","pauseComfort"].forEach(function(id){
+    el(id).setAttribute("aria-checked",settings.comfort?"true":"false");});
+  el("menuComfortText").textContent=settings.comfort?"開":"關";
+  el("pauseComfortText").textContent=settings.comfort?"開":"關";
+  el("comfortBtn").textContent=settings.comfort?"舒適 開":"舒適 關";
+  document.querySelectorAll("[data-fov]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-fov")===settings.fov?"true":"false");});
+  document.querySelectorAll("[data-sens]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-sens")===settings.sensitivity?"true":"false");});
+}
+function setComfort(v){
+  settings.comfort=!!v;syncSettingsUI();
+  showMsg(v?"舒適模式：開（防 3D 暈）":"舒適模式：關（視野較寬、轉向較快）");
+}
+function setFov(v){
+  if(!FOV_PLANES[v])return;
+  settings.fov=v;syncSettingsUI();
+  showMsg("視野 FOV："+({narrow:"窄",medium:"中",wide:"寬"})[v]+"（約 "+effectiveFovDeg()+"°）");
+}
+function setSensitivity(v){
+  if(!SENS_FACTORS[v])return;
+  settings.sensitivity=v;syncSettingsUI();
+  showMsg("轉向靈敏度："+({slow:"慢",medium:"中",fast:"快"})[v]);
+}
 function showOverlay(id){
   ["menuOverlay","pauseOverlay","overOverlay","winOverlay"].forEach(function(o){
     el(o).classList.toggle("hidden",o!==id);
@@ -1345,7 +1514,7 @@ canvas.addEventListener("mousedown",function(e){
 window.addEventListener("mouseup",function(){mouseDown=false;});
 document.addEventListener("mousemove",function(e){
   if(G.mode!=="playing"||!document.pointerLockElement)return;
-  G.player.angle+=e.movementX*.0023;
+  G.player.targetAngle+=e.movementX*.0023*sensFactor();
 });
 /* touch: drag right half to turn */
 var lookTouch={id:null,lastX:0};
@@ -1361,7 +1530,7 @@ canvas.addEventListener("touchmove",function(e){
   for(var i=0;i<e.changedTouches.length;i++){
     var t=e.changedTouches[i];
     if(t.identifier===lookTouch.id&&G.mode==="playing"){
-      G.player.angle+=(t.clientX-lookTouch.lastX)*.006;
+      G.player.targetAngle+=(t.clientX-lookTouch.lastX)*.006*sensFactor();
       lookTouch.lastX=t.clientX;
     }
   }
@@ -1424,6 +1593,15 @@ el("helpBtn").addEventListener("click",function(){el("helpPanel").classList.togg
 el("menuAuto").addEventListener("click",function(){ensureAudio();setAuto(!settings.auto);});
 el("pauseAuto").addEventListener("click",function(){ensureAudio();setAuto(!settings.auto);});
 el("autoBtn").addEventListener("click",function(){ensureAudio();setAuto(!settings.auto);});
+el("menuComfort").addEventListener("click",function(){ensureAudio();setComfort(!settings.comfort);});
+el("pauseComfort").addEventListener("click",function(){ensureAudio();setComfort(!settings.comfort);});
+el("comfortBtn").addEventListener("click",function(){ensureAudio();setComfort(!settings.comfort);});
+document.querySelectorAll("[data-fov]").forEach(function(b){
+  b.addEventListener("click",function(){ensureAudio();setFov(b.getAttribute("data-fov"));});
+});
+document.querySelectorAll("[data-sens]").forEach(function(b){
+  b.addEventListener("click",function(){ensureAudio();setSensitivity(b.getAttribute("data-sens"));});
+});
 el("musicBtn").addEventListener("click",function(){
   ensureAudio();settings.music=!settings.music;
   el("musicBtn").textContent=settings.music?"音樂 開":"音樂 關";
@@ -1442,7 +1620,7 @@ function update(dt){
   G.time+=dt;
   if(G.bannerT>0){G.bannerT-=dt;if(G.bannerT<=0)el("banner").style.opacity="0";}
   if(G.mode==="menu"){
-    G.menuAngle=-Math.PI/2+Math.sin(G.time*.22)*.55;
+    G.menuAngle=-Math.PI/2+Math.sin(G.time*(settings.comfort?.13:.22))*(settings.comfort?.16:.55);
     G.enemies.forEach(function(e){e.animT+=dt*7;});
     return;
   }
@@ -1452,10 +1630,15 @@ function update(dt){
     return;
   }
   var p=G.player;
-  /* turning */
-  var turn=2.5*dt;
-  if(keys["arrowleft"])p.angle-=turn;
-  if(keys["arrowright"])p.angle+=turn;
+  /* turning: input moves a target angle, the view eases toward it
+     (no instant jumps; comfort mode turns slower and smoother) */
+  var turn=2.5*sensFactor()*dt;
+  if(keys["arrowleft"])p.targetAngle-=turn;
+  if(keys["arrowright"])p.targetAngle+=turn;
+  var angErr=angDiff(p.targetAngle,p.angle);
+  var turnRate=settings.comfort?11:26;
+  p.angle+=angErr*(1-Math.exp(-turnRate*dt));
+  if(Math.abs(angErr)<.0002)p.angle=p.targetAngle;
   /* movement */
   var fwd=0,str=0;
   if(keys["w"]||keys["arrowup"])fwd+=1;
@@ -1465,10 +1648,17 @@ function update(dt){
   if(joy.active){fwd+=-joy.y;str+=joy.x;}
   var mag=Math.sqrt(fwd*fwd+str*str);
   if(mag>1){fwd/=mag;str/=mag;}
-  var spd=4.3;
-  var dx=(Math.cos(p.angle)*fwd-Math.sin(p.angle)*str)*spd*dt;
-  var dy=(Math.sin(p.angle)*fwd+Math.cos(p.angle)*str)*spd*dt;
-  if(dx||dy){collideMove(p,dx,dy);G.bobT+=dt*9;}
+  var spd=settings.comfort?3.6:4.3;
+  /* smooth acceleration / deceleration instead of instant start-stop */
+  var desVx=(Math.cos(p.angle)*fwd-Math.sin(p.angle)*str)*spd;
+  var desVy=(Math.sin(p.angle)*fwd+Math.cos(p.angle)*str)*spd;
+  var accel=1-Math.exp(-(settings.comfort?7:16)*dt);
+  p.vx+=(desVx-p.vx)*accel;
+  p.vy+=(desVy-p.vy)*accel;
+  if(Math.abs(p.vx)>.001||Math.abs(p.vy)>.001)collideMove(p,p.vx*dt,p.vy*dt);
+  var speedNow=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
+  if(speedNow>.3)G.bobT+=dt*9*clamp(speedNow/spd,0,1);
+  G.moveAmt+=(clamp(speedNow/spd,0,1)-G.moveAmt)*(1-Math.exp(-6*dt));
   /* timers */
   G.fireCd-=dt;G.recoil=Math.max(0,G.recoil-dt*7);G.muzzle-=dt;
   G.switchT=Math.max(0,G.switchT-dt);G.hitmark-=dt;
@@ -1505,8 +1695,9 @@ function update(dt){
 var lastT=performance.now(),acc=0;
 function frame(now){
   requestAnimationFrame(frame);
-  var dt=Math.min((now-lastT)/1000,.1);lastT=now;
+  var dt=Math.min((now-lastT)/1000,.05);lastT=now;
   acc+=dt;
+  if(acc>.12)acc=.12; /* tab-switch / hitch: never fast-forward the camera */
   var step=1/60,guard=0;
   try{
     while(acc>=step&&guard++<5){update(step);acc-=step;}
@@ -1519,6 +1710,7 @@ function frame(now){
 loadLevel(0,false);
 G.mode="menu";
 syncAutoUI();
+syncSettingsUI();
 showOverlay("menuOverlay");
 requestAnimationFrame(frame);
 
@@ -1526,7 +1718,10 @@ requestAnimationFrame(frame);
 window.NM={get G(){return G;},settings:settings,start:startGame,pause:pauseGame,
   resume:resumeGame,loadLevel:loadLevel,tryFire:tryFire,findAutoTarget:findAutoTarget,
   damageEnemy:damageEnemy,hurtPlayer:hurtPlayer,checkBossTrigger:checkBossTrigger,
-  switchWeapon:switchWeapon,setAuto:setAuto,update:update,spawnEnemy:spawnEnemy};
+  switchWeapon:switchWeapon,setAuto:setAuto,update:update,spawnEnemy:spawnEnemy,
+  setComfort:setComfort,setFov:setFov,setSensitivity:setSensitivity,
+  effectivePlane:effectivePlane,effectiveFovDeg:effectiveFovDeg,
+  sensFactor:sensFactor,shakeScale:shakeScale};
 window.__NM_TEST__=function(){
   var out=[],ok=function(name,cond){out.push((cond?"PASS ":"FAIL ")+name);};
   startGame();
@@ -1569,6 +1764,38 @@ window.__NM_TEST__=function(){
   ok("final boss spawns",!!G.boss&&G.boss.type==="bossSteak");
   damageEnemy(G.boss,99999);
   ok("win screen after final boss",G.mode==="win");
+  /* comfort / anti-motion-sickness settings */
+  setComfort(true);setFov("medium");setSensitivity("medium");
+  ok("comfort default on, fov ~60-65deg",settings.comfort===true&&effectiveFovDeg()>=60&&effectiveFovDeg()<=65);
+  var planeComfort=effectivePlane(),sensComfort=sensFactor(),shakeComfort=shakeScale();
+  setComfort(false);
+  ok("comfort off widens fov",effectivePlane()>planeComfort);
+  ok("comfort off turns faster",sensFactor()>sensComfort);
+  ok("comfort on weakens shake",shakeComfort<shakeScale());
+  setComfort(true);
+  setFov("narrow");var planeNarrow=effectivePlane();
+  setFov("wide");var planeWide=effectivePlane();
+  ok("fov narrow<wide",planeNarrow<planeWide);
+  setFov("medium");
+  setSensitivity("slow");var sensSlow=sensFactor();
+  setSensitivity("fast");var sensFast=sensFactor();
+  ok("sensitivity slow<fast",sensSlow<sensFast);
+  setSensitivity("medium");
+  /* smoothed turning: one step must not snap all the way to the target */
+  startGame();
+  var pp=G.player;pp.angle=0;pp.targetAngle=1;
+  update(1/60);
+  ok("turning is smoothed, not instant",pp.angle>0&&pp.angle<1);
+  for(var n=0;n<90;n++)update(1/60);
+  ok("view settles on target angle",Math.abs(angDiff(pp.targetAngle,pp.angle))<.01);
+  /* settings survive level change and restart */
+  setComfort(true);setFov("narrow");setSensitivity("slow");
+  loadLevel(1,true);
+  ok("settings kept across levels",settings.comfort&&settings.fov==="narrow"&&settings.sensitivity==="slow");
+  startGame();
+  ok("settings kept across restart",settings.comfort&&settings.fov==="narrow"&&settings.sensitivity==="slow");
+  ok("auto still on after restart",settings.auto===true);
+  setFov("medium");setSensitivity("medium");setComfort(true);
   return out.join("\n");
 };
 </script>

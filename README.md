@@ -102,6 +102,20 @@ crosshair area and weapon range, you fire automatically. It can be turned
 off in the settings (main menu or pause menu) to switch to manual fire.
 Auto never moves or turns for you. The HUD always shows Auto or manual mode.
 
+### Motion-sickness comfort mode
+
+Some players get motion sick in first person, so a **comfort mode is on by
+default**: narrower field of view (about 62°) to reduce fisheye distortion,
+slower smoothed turning, gentler movement acceleration, no head bob, screen
+shake reduced to about a tenth, weaker recoil, and a static vignette frame
+with a fixed crosshair reference ring so your eyes have a stable anchor.
+Frame timing uses a fixed timestep with capped frame gaps to avoid camera
+jumps. The main menu and pause menu have anti-motion-sickness settings:
+comfort mode on/off, FOV narrow/medium/wide, and turn sensitivity
+slow/medium/fast (both default to medium). Settings persist across areas
+and restarts. If you still feel dizzy, sit farther from the screen, do not
+play fullscreen too large, and take breaks.
+
 ## Ending
 
 Defeating the Steak King in area 3 plays the ending sequence:
