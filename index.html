@@ -186,8 +186,8 @@
     </div>
     <p class="comfortHint">容易 3D 暈的玩家：建議開啟舒適模式、坐遠一點、畫面不要開太大或全螢幕，玩一陣子就休息一下。</p>
     <div id="helpPanel" class="hidden">
-      <b>移動</b> WASD 前後左右平移　<b>轉向</b> 滑鼠（點畫面鎖定）或 ← →<br>
-      <b>射擊</b> Auto 開啟時敵人進準心自動開火；手動模式按滑鼠左鍵或 F<br>
+      <b>移動</b> WASD 前後左右平移　<b>轉向</b> 滑鼠左鍵左轉、右鍵右轉，或 ← →<br>
+      <b>射擊</b> Auto 開啟時敵人進準心自動開火；手動模式按 F<br>
       <b>換武器</b> 數字鍵 1 / 2 / 3 或 Q　<b>暫停</b> 空白鍵或 Esc<br>
       <b>手機</b> 左邊搖桿移動、滑動畫面轉向、按射擊鈕開火<br>
       清完一區敵人，BOSS 就會出現；喝珍珠奶茶、冬瓜茶補血。<br>
@@ -1401,7 +1401,7 @@ function syncAutoUI(){
   el("pauseAutoText").textContent=settings.auto?"開":"關";
   el("autoBtn").textContent=settings.auto?"Auto 開":"Auto 關";
 }
-function setAuto(v){settings.auto=v;syncAutoUI();showMsg(v?"Auto 自動射擊：開":"手動射擊（滑鼠或 F）");}
+function setAuto(v){settings.auto=v;syncAutoUI();showMsg(v?"Auto 自動射擊：開":"手動射擊（按 F）");}
 function syncSettingsUI(){
   ["menuComfort","pauseComfort"].forEach(function(id){
     el(id).setAttribute("aria-checked",settings.comfort?"true":"false");});
@@ -1441,12 +1441,11 @@ function startGame(){
   G=newGame();G.mode=keepMode;
   loadLevel(0,false);
   showOverlay(null);
-  showMsg(settings.auto?"Auto 開啟：敵人進準心自動射擊":"手動模式：滑鼠點擊或 F 射擊");
+  showMsg(settings.auto?"Auto 開啟：敵人進準心自動射擊":"手動模式：按 F 射擊");
 }
 function pauseGame(){
   if(G.mode!=="playing")return;
   G.mode="paused";showOverlay("pauseOverlay");
-  if(document.pointerLockElement)document.exitPointerLock();
 }
 function resumeGame(){
   if(G.mode!=="paused")return;
@@ -1456,26 +1455,23 @@ function toMenu(){
   G=newGame();G.mode="menu";loadLevel(0,false);G.mode="menu";
   el("bossBar").classList.add("hidden");
   showOverlay("menuOverlay");
-  if(document.pointerLockElement)document.exitPointerLock();
 }
 function gameOver(){
   G.mode="over";SFX.boss();
   el("overStats").textContent="分數 "+G.score+"　打倒 "+G.kills+" 隻　到達 "+LEVELS[G.level].name;
   showOverlay("overOverlay");
-  if(document.pointerLockElement)document.exitPointerLock();
 }
 function winGame(){
   G.mode="win";SFX.win();
   el("winStats").textContent="總分 "+G.score+"　小吃補給收集 "+G.snacks+" 個　三關 BOSS 全打敗，逛完夜市了！";
   var c=el("congrats");c.style.animation="none";void c.offsetWidth;c.style.animation="";
   showOverlay("winOverlay");
-  if(document.pointerLockElement)document.exitPointerLock();
   for(var i=0;i<5;i++)burst(G.player.x+rand(-2,2),G.player.y+rand(-3,-1),
     ["#ffc94d","#ff2e88","#2ee6c8"][i%3],30,3);
 }
 
 /* ---------- input ---------- */
-var keys={},mouseDown=false,shootHeld=false;
+var keys={},mouseLeft=false,mouseRight=false,shootHeld=false;
 var joy={active:false,id:null,x:0,y:0};
 function keyName(e){
   if(e.code&&e.code.indexOf("Digit")===0)return e.code.slice(5);
@@ -1502,19 +1498,23 @@ window.addEventListener("keydown",function(e){
   else if(k==="q")cycleWeapon();
 });
 window.addEventListener("keyup",function(e){keys[keyName(e)]=false;});
+/* turning: hold left mouse button to turn left, right button to turn
+   right; releasing stops. No pointer lock / mouse-move look. */
 canvas.addEventListener("mousedown",function(e){
   ensureAudio();
   if(G.mode!=="playing")return;
-  if(e.pointerType==="touch")return;
-  if(!document.pointerLockElement&&canvas.requestPointerLock){
-    try{canvas.requestPointerLock();}catch(err){}
-  }
-  mouseDown=true;
+  if(e.button===0){mouseLeft=true;e.preventDefault();}
+  else if(e.button===2){mouseRight=true;e.preventDefault();}
 });
-window.addEventListener("mouseup",function(){mouseDown=false;});
-document.addEventListener("mousemove",function(e){
-  if(G.mode!=="playing"||!document.pointerLockElement)return;
-  G.player.targetAngle+=e.movementX*.0023*sensFactor();
+window.addEventListener("mouseup",function(e){
+  if(e.button===0)mouseLeft=false;
+  else if(e.button===2)mouseRight=false;
+});
+window.addEventListener("blur",function(){mouseLeft=false;mouseRight=false;});
+/* right-button turning must not open the browser context menu */
+canvas.addEventListener("contextmenu",function(e){e.preventDefault();});
+el("stage").addEventListener("contextmenu",function(e){
+  if(G.mode==="playing")e.preventDefault();
 });
 /* touch: drag right half to turn */
 var lookTouch={id:null,lastX:0};
@@ -1633,8 +1633,8 @@ function update(dt){
   /* turning: input moves a target angle, the view eases toward it
      (no instant jumps; comfort mode turns slower and smoother) */
   var turn=2.5*sensFactor()*dt;
-  if(keys["arrowleft"])p.targetAngle-=turn;
-  if(keys["arrowright"])p.targetAngle+=turn;
+  if(keys["arrowleft"]||mouseLeft)p.targetAngle-=turn;
+  if(keys["arrowright"]||mouseRight)p.targetAngle+=turn;
   var angErr=angDiff(p.targetAngle,p.angle);
   var turnRate=settings.comfort?11:26;
   p.angle+=angErr*(1-Math.exp(-turnRate*dt));
@@ -1668,7 +1668,7 @@ function update(dt){
   G.autoTarget=settings.auto?findAutoTarget():null;
   if(settings.auto){
     if(G.autoTarget)tryFire(false);
-  }else if(mouseDown||shootHeld||keys["f"]){
+  }else if(shootHeld||keys["f"]){
     tryFire(true);
   }
   if(settings.auto&&shootHeld)tryFire(true);
@@ -1715,7 +1715,7 @@ showOverlay("menuOverlay");
 requestAnimationFrame(frame);
 
 /* debug / self-test hooks (not shown in UI) */
-window.NM={get G(){return G;},settings:settings,start:startGame,pause:pauseGame,
+window.NM={get G(){return G;},get mouseLeft(){return mouseLeft;},get mouseRight(){return mouseRight;},settings:settings,start:startGame,pause:pauseGame,
   resume:resumeGame,loadLevel:loadLevel,tryFire:tryFire,findAutoTarget:findAutoTarget,
   damageEnemy:damageEnemy,hurtPlayer:hurtPlayer,checkBossTrigger:checkBossTrigger,
   switchWeapon:switchWeapon,setAuto:setAuto,update:update,spawnEnemy:spawnEnemy,
@@ -1788,6 +1788,27 @@ window.__NM_TEST__=function(){
   ok("turning is smoothed, not instant",pp.angle>0&&pp.angle<1);
   for(var n=0;n<90;n++)update(1/60);
   ok("view settles on target angle",Math.abs(angDiff(pp.targetAngle,pp.angle))<.01);
+  /* mouse-button turning: left hold = left, right hold = right, release stops */
+  var aL=pp.angle;
+  canvas.dispatchEvent(new MouseEvent("mousedown",{button:0,bubbles:true,cancelable:true}));
+  for(var q=0;q<20;q++)update(1/60);
+  ok("hold left mouse turns left",mouseLeft&&pp.angle<aL-.1);
+  window.dispatchEvent(new MouseEvent("mouseup",{button:0,bubbles:true}));
+  var tL=pp.targetAngle;
+  for(var q2=0;q2<20;q2++)update(1/60);
+  ok("releasing left mouse stops turning",!mouseLeft&&pp.targetAngle===tL);
+  var aR=pp.angle;
+  canvas.dispatchEvent(new MouseEvent("mousedown",{button:2,bubbles:true,cancelable:true}));
+  for(var q3=0;q3<20;q3++)update(1/60);
+  ok("hold right mouse turns right",mouseRight&&pp.angle>aR+.1);
+  window.dispatchEvent(new MouseEvent("mouseup",{button:2,bubbles:true}));
+  var tR=pp.targetAngle;
+  for(var q4=0;q4<20;q4++)update(1/60);
+  ok("releasing right mouse stops turning",!mouseRight&&pp.targetAngle===tR);
+  var cm=new MouseEvent("contextmenu",{button:2,bubbles:true,cancelable:true});
+  canvas.dispatchEvent(cm);
+  ok("right click context menu prevented",cm.defaultPrevented);
+  ok("no pointer lock look",!document.pointerLockElement);
   /* settings survive level change and restart */
   setComfort(true);setFov("narrow");setSensitivity("slow");
   loadLevel(1,true);

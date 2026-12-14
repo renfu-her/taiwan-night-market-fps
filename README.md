@@ -83,8 +83,8 @@ enrage phase at low health.
 | Action | Controls |
 | --- | --- |
 | Move | W / A / S / D |
-| Turn | Mouse (click the game to lock the pointer) or ← / → |
-| Fire | Mouse click or F (manual mode) |
+| Turn | Hold left mouse button to turn left, right mouse button to turn right, or ← / → |
+| Fire | F (manual mode); Auto fire is on by default |
 | Switch weapon | 1 / 2 / 3 or Q |
 | Pause | Space or Esc |
 
