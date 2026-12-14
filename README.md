@@ -15,6 +15,19 @@ Built with the [pixelcore](https://github.com/xikhar/pixelcore) skill.
 Companion game: [Taiwan Night Market Snacks](https://github.com/renfu-her/taiwan-night-market-snacks)
 (the side-scrolling version).
 
+Play in the browser: https://renfu-her.github.io/taiwan-night-market-fps/
+
+## Demo screenshots
+
+Main menu, captured in the browser from the GitHub Pages build.
+
+![Demo: main menu](screenshots/demo-menu.jpg)
+
+First-person gameplay in Area 1, Chicken Cutlet Street — tanghulu skewer in
+hand, Auto fire on, minimap and HUD visible.
+
+![Demo: first-person gameplay](screenshots/demo-gameplay.jpg)
+
 ## Current status
 
 v0.1.0 is playable:

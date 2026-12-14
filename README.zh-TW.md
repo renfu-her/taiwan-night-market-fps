@@ -14,6 +14,19 @@
 姊妹作：[Taiwan Night Market Snacks](https://github.com/renfu-her/taiwan-night-market-snacks)
 （橫向捲軸版）。
 
+直接在瀏覽器玩：https://renfu-her.github.io/taiwan-night-market-fps/
+
+## DEMO 畫面
+
+主選單，從 GitHub Pages 版用瀏覽器截圖。
+
+![DEMO：主選單](screenshots/demo-menu.jpg)
+
+第一區雞排街的第一人稱遊玩畫面，手拿糖葫蘆串、Auto 自動射擊開啟，
+小地圖和 HUD 都看得到。
+
+![DEMO：第一人稱遊玩畫面](screenshots/demo-gameplay.jpg)
+
 ## 目前實際狀況
 
 v0.1.0 可以玩：
