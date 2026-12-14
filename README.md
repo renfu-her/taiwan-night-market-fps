@@ -132,6 +132,24 @@ Defeating the Steak King in area 3 plays the ending sequence:
    - Special Thanks — Taiwan night market food stall vendors
    - Thanks for Playing!
 
+## Changelog
+
+- **2026-12-14 — Mouse-button turning**: turning changed from pointer-lock
+  mouse look to holding the **left mouse button to turn left** and the
+  **right mouse button to turn right** (release to stop; the right-click
+  browser menu is suppressed). Arrow keys and mobile swipe turning remain.
+  Manual fire moved to the **F** key only, since the left mouse button now
+  turns; Auto fire remains on by default.
+- **2026-12-14 — Motion-sickness comfort mode**: added after a player
+  reported 3D motion sickness. Comfort mode is on by default (narrower FOV,
+  smoothed slower turning, no head bob, reduced shake and recoil, static
+  vignette and crosshair reference), with FOV and turn-sensitivity settings
+  in the main and pause menus. See "Motion-sickness comfort mode" above.
+- **2026-12-14 — v0.1.0**: first release. DOOM-style first-person night
+  market, three enemy types, three boss areas, three night-market weapons
+  with Auto fire on by default, healing drinks, pause menu, and the
+  Congratulations / Winner / credits ending.
+
 ## How it was built
 
 Built with the [pixelcore](https://github.com/xikhar/pixelcore) agent skill,
